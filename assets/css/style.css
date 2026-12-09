@@ -2289,3 +2289,16 @@ ul{ list-style:none; padding:0; }
   .toasts{ bottom:78px; }
   .menu-search input{ font-size:14px; }
 }
+
+/* блокировка прокрутки при открытой корзине и кабинете */
+body.is-locked{ overflow:hidden; }
+
+/* закрытая корзина не ловит фокус */
+.drawer{ visibility:hidden; }
+.drawer.is-on{ visibility:visible; }
+
+/* выравнивание строки блюда вместе с кнопками */
+.dishes .dish{ align-items:center; }
+
+/* скрытые категории при поиске */
+.menu-col.is-hidden{ display:none; }
