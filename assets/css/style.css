@@ -2302,3 +2302,34 @@ body.is-locked{ overflow:hidden; }
 
 /* скрытые категории при поиске */
 .menu-col.is-hidden{ display:none; }
+
+/* ---------- 25. Форматы банкетных столов ---------- */
+.set__rules{
+  flex:1;
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.set__rules li{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding:9px 0;
+  border-bottom:1px dotted rgba(20,18,15,.2);
+  font-size:13.5px;
+  color:#3a342d;
+}
+.set__rules li:last-child{ border-bottom:0; }
+.set__rules b{ font-weight:600; color:var(--ink); white-space:nowrap; }
+
+.set--accent .set__rules{ border-top-color:var(--line-lt); }
+.set--accent .set__rules li{
+  border-bottom-color:rgba(243,237,226,.18);
+  color:rgba(243,237,226,.82);
+}
+.set--accent .set__rules b{ color:var(--brass-lt); }
+
+/* пока нет карты блюд — иконки корзины и избранного скрыты */
+body.shop-off #cartBtn,
+body.shop-off #favBtn{ display:none; }

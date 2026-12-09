@@ -7,6 +7,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  var SHOP_ON = false;   // карта блюд временно скрыта — работает только банкетное меню
   var PHONE = "79055846910";
   var MIN_ORDER = 1500;
   var FREE_FROM = 5000;
@@ -417,6 +418,7 @@
 
   /* ── инициализация ── */
   function init() {
+    if (!SHOP_ON) document.body.classList.add("shop-off");
     buildDishes();
     initMenuTools();
     renderBadges();
