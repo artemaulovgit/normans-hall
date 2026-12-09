@@ -1537,7 +1537,8 @@ ul{ list-style:none; padding:0; }
 .zone__map{ position:relative; }
 .zone__canvas{ position:relative; line-height:0; }
 .zone__canvas img{ width:100%; height:auto; display:block; }
-.zone__canvas svg{ position:absolute; inset:0; width:100%; height:100%; }
+.zone__overlay{ position:absolute; inset:0; }
+.zone__overlay svg{ width:100%; height:100%; display:block; }
 
 .zone-dot{ cursor:pointer; }
 .zone-dot__mark{ transition:fill .2s var(--ease), stroke .2s var(--ease); }
