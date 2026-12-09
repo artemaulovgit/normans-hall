@@ -1443,7 +1443,7 @@ ul{ list-style:none; padding:0; }
 /* ---------- 12б. Зона доставки ---------- */
 .zone{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
   gap:clamp(28px, 4vw, 64px);
   align-items:center;
   margin-top:clamp(40px, 5vw, 66px);
@@ -1535,7 +1535,9 @@ ul{ list-style:none; padding:0; }
 }
 
 .zone__map{ position:relative; }
-.zone__map svg{ width:100%; height:auto; display:block; }
+.zone__canvas{ position:relative; line-height:0; }
+.zone__canvas img{ width:100%; height:auto; display:block; }
+.zone__canvas svg{ position:absolute; inset:0; width:100%; height:100%; }
 
 .zone-dot{ cursor:pointer; }
 .zone-dot__mark{ transition:fill .2s var(--ease), stroke .2s var(--ease); }

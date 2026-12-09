@@ -548,75 +548,71 @@
     });
   }
 
+  var MAP_S = 1200, MAP_C = 600, MAP_MPP = 42.656;
+
+  function project(lat, lon) {
+    var cos = Math.cos(VENUE.lat * Math.PI / 180);
+    return [
+      MAP_C + (lon - VENUE.lon) * cos * 111320 / MAP_MPP,
+      MAP_C - (lat - VENUE.lat) * 110540 / MAP_MPP
+    ];
+  }
+
   function buildMap() {
     if (!zoneMap) return;
-    var S = 420, c = S / 2, rMax = 168, scale = rMax / RADIUS;
-    var cos = Math.cos(VENUE.lat * Math.PI / 180);
-    var out = ['<svg viewBox="0 0 ' + S + " " + S + '" aria-label="Схема зоны доставки 15 км" role="img">'];
+    var S = MAP_S;
+    var out = ['<svg viewBox="0 0 ' + S + " " + S + '" aria-label="Зона доставки 15 километров" role="img">'];
 
-    // мягкая заливка зоны
-    out.push('<circle cx="' + c + '" cy="' + c + '" r="' + rMax + '" fill="rgba(162,90,60,.055)"/>');
+    var r15 = RADIUS * 1000 / MAP_MPP;
+    out.push('<circle cx="' + MAP_C + '" cy="' + MAP_C + '" r="' + r15 + '" fill="rgba(162,90,60,.12)" stroke="rgba(162,90,60,.75)" stroke-width="4" stroke-dasharray="10 10"/>');
+    [5, 10].forEach(function (r) {
+      out.push('<circle cx="' + MAP_C + '" cy="' + MAP_C + '" r="' + (r * 1000 / MAP_MPP) + '" fill="none" stroke="rgba(162,90,60,.22)" stroke-width="2"/>');
+    });
 
-    // кольца
-    [[5, 1, "#ded2bd", ""], [10, 1, "#ded2bd", ""], [15, 1.4, "rgba(162,90,60,.4)", ' stroke-dasharray="2 6"']]
-      .forEach(function (k) {
-        out.push('<circle cx="' + c + '" cy="' + c + '" r="' + (k[0] * scale) + '" fill="none" stroke="' +
-          k[2] + '" stroke-width="' + k[1] + '"' + k[3] + "/>");
-      });
-
-    // единственная подпись радиуса — на внешнем кольце, слева сверху
-    out.push('<text x="' + (c - rMax * 0.72) + '" y="' + (c - rMax * 0.72) + '" text-anchor="middle" ' +
-      'font-size="8.5" letter-spacing="1.5" fill="#a2967f" stroke="#f3ede2" stroke-width="3.5" paint-order="stroke">15 КМ</text>');
-
-    // компас
-    out.push('<text x="' + c + '" y="15" text-anchor="middle" font-size="8.5" letter-spacing="1.2" fill="#a2967f">С</text>');
-    out.push('<line x1="' + c + '" y1="20" x2="' + c + '" y2="30" stroke="#d9cfbc" stroke-width="1"/>');
-
-    var placed = [[c + 14, c - 10, c + 96, c + 5]];
+    var placed = [[MAP_C + 26, MAP_C - 22, MAP_C + 240, MAP_C + 10]];
 
     function freeSpot(x, y, w) {
-      var low = y > S - 58;
+      var low = y > S - 120;
       var cands = low
-        ? [[9, -9, "start"], [-9, -9, "end"], [0, -15, "middle"], [9, 3.5, "start"], [-9, 3.5, "end"], [0, 18, "middle"]]
-        : [[9, 3.5, "start"], [9, -9, "start"], [-9, 3.5, "end"], [-9, -9, "end"], [0, -15, "middle"], [0, 18, "middle"]];
+        ? [[20, -22, "start"], [-20, -22, "end"], [0, -34, "middle"], [20, 8, "start"], [-20, 8, "end"], [0, 44, "middle"]]
+        : [[20, 8, "start"], [20, -22, "start"], [-20, 8, "end"], [-20, -22, "end"], [0, -34, "middle"], [0, 44, "middle"]];
       for (var i = 0; i < cands.length; i++) {
         var dx = cands[i][0], dy = cands[i][1], an = cands[i][2];
         var lx = x + dx, ly = y + dy;
         var x0 = an === "start" ? lx : an === "end" ? lx - w : lx - w / 2;
-        var r = [x0, ly - 9, x0 + w, ly + 3];
-        if (r[0] < 4 || r[2] > S - 4 || r[1] < 8 || r[3] > S - 4) continue;
+        var r = [x0, ly - 22, x0 + w, ly + 8];
+        if (r[0] < 8 || r[2] > S - 8 || r[1] < 10 || r[3] > S - 8) continue;
         var hit = false;
-        for (var j = 0; j < placed.length; j++) {
-          var q = placed[j];
+        for (var k = 0; k < placed.length; k++) {
+          var q = placed[k];
           if (!(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3])) { hit = true; break; }
         }
         if (!hit) { placed.push(r); return [lx, ly, an]; }
       }
-      placed.push([x + 9, y - 9, x + 9 + w, y + 3]);
-      return [x + 9, y + 3.5, "start"];
+      placed.push([x + 20, y - 22, x + 20 + w, y + 8]);
+      return [x + 20, y + 8, "start"];
     }
 
     PLACES.forEach(function (p) {
       var d = km(VENUE, p);
       if (d > 18.5) return;
-      var x = c + (p.lon - VENUE.lon) * cos * 111.32 * scale;
-      var y = c - (p.lat - VENUE.lat) * 111.32 * scale;
+      var pt = project(p.lat, p.lon);
+      var x = pt[0], y = pt[1];
       var ok = d <= RADIUS;
       out.push('<g class="zone-dot' + (ok ? "" : " is-out") + '" data-place="' + p.name +
         '" tabindex="0" role="button" aria-label="' + p.name + ", " + fmt(d) + '">');
-      out.push('<circle class="zone-dot__halo" cx="' + x + '" cy="' + y + '" r="6.5" fill="#f3ede2"/>');
-      out.push('<circle class="zone-dot__mark" cx="' + x + '" cy="' + y + '" r="' + (ok ? 4 : 3.6) +
-        '" fill="' + (ok ? "#a25a3c" : "none") + '" stroke="#a25a3c" stroke-width="1.2"/>');
-      var spot = freeSpot(x, y, p.name.length * 5.1);
+      out.push('<circle class="zone-dot__halo" cx="' + x + '" cy="' + y + '" r="13" fill="#f3ede2" fill-opacity=".85"/>');
+      out.push('<circle class="zone-dot__mark" cx="' + x + '" cy="' + y + '" r="' + (ok ? 8 : 7) +
+        '" fill="' + (ok ? "#a25a3c" : "none") + '" stroke="#a25a3c" stroke-width="3"/>');
+      var spot = freeSpot(x, y, p.name.length * 11);
       out.push('<text x="' + spot[0] + '" y="' + spot[1] + '" text-anchor="' + spot[2] +
-        '" font-size="9.5" fill="#6b6157">' + p.name + "</text>");
+        '" font-size="21" fill="#2a241e" stroke="#f3ede2" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">' + p.name + "</text>");
       out.push("</g>");
     });
 
-    // метка ресторана
-    out.push('<circle cx="' + c + '" cy="' + c + '" r="11" fill="none" stroke="rgba(20,18,15,.18)" stroke-width="1"/>');
-    out.push('<circle cx="' + c + '" cy="' + c + '" r="4.5" fill="#14120f"/>');
-    out.push('<text x="' + (c + 15) + '" y="' + (c + 3.5) + '" font-size="9.5" font-weight="600" fill="#14120f">Норманс Холл</text>');
+    out.push('<circle cx="' + MAP_C + '" cy="' + MAP_C + '" r="22" fill="none" stroke="rgba(20,18,15,.35)" stroke-width="3"/>');
+    out.push('<circle cx="' + MAP_C + '" cy="' + MAP_C + '" r="9" fill="#14120f"/>');
+    out.push('<text x="' + (MAP_C + 28) + '" y="' + (MAP_C + 8) + '" font-size="24" font-weight="600" fill="#14120f" stroke="#f3ede2" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Норманс Холл</text>');
     out.push("</svg>");
     zoneMap.innerHTML = out.join("");
   }
