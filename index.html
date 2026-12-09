@@ -37,6 +37,12 @@
 </head>
 <body id="top">
 
+<div class="preloader" id="preloader">
+  <img class="preloader__mark" src="assets/img/mark.png" alt="" width="400" height="328">
+  <span class="preloader__name">Норманс Холл</span>
+  <span class="preloader__bar"><i></i></span>
+</div>
+
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
@@ -60,6 +66,19 @@
   </nav>
 
   <div class="hdr__right">
+    <div class="hdr__acts">
+      <button class="iconbtn" id="favBtn" type="button" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.7-7.2-9.6A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.2 3.2C19.2 15.3 12 20 12 20z"/></svg>
+        <span class="iconbtn__badge" id="favCount" hidden>0</span>
+      </button>
+      <button class="iconbtn" id="cartBtn" type="button" aria-label="Корзина">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 7h12.8l-1.1 12.2H6.7L5.6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="iconbtn__badge" id="cartCount" hidden>0</span>
+      </button>
+      <button class="iconbtn" id="accBtn" type="button" aria-label="Личный кабинет">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20c0-3.7 3.1-6.1 7-6.1s7 2.4 7 6.1"/></svg>
+      </button>
+    </div>
     <a class="hdr__tel" href="tel:+79055846910">+7&nbsp;905&nbsp;584-69-10</a>
     <a class="btn btn--ink btn--sm hdr__book" href="#booking">Забронировать</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню">
@@ -218,7 +237,7 @@
             <p class="set__label">Стол первый</p>
             <h3 class="set__name">Полдень</h3>
             <p class="set__note">светлый: зелень, тандыр, мангал</p>
-            <p class="set__price"><b>3 900 ₽</b> <span>на гостя</span></p>
+            <p class="set__price"><b>5 500 ₽</b> <span>на гостя</span></p>
           </header>
           <ul class="set__list">
             <li>Бокал игристого, морс</li>
@@ -237,11 +256,11 @@
             <p class="set__label">Стол второй</p>
             <h3 class="set__name">Закат</h3>
             <p class="set__note">вечерний: сыры, хинкали, баранина</p>
-            <p class="set__price"><b>4 900 ₽</b> <span>на гостя</span></p>
+            <p class="set__price"><b>6 500 ₽</b> <span>на гостя</span></p>
           </header>
           <ul class="set__list">
             <li>Игристое, морсы</li>
-            <li>Ассорти сыров «Кавказ»</li>
+            <li>Сырное ассорти и мясная нарезка</li>
             <li>Салат с куриной печенью и апельсином</li>
             <li>Хинкали со свининой и говядиной</li>
             <li>Шашлык из бараньей корейки</li>
@@ -257,11 +276,12 @@
             <p class="set__label">Стол третий</p>
             <h3 class="set__name">Полночь</h3>
             <p class="set__note">долгий: суп, мангал, десерт</p>
-            <p class="set__price"><b>6 200 ₽</b> <span>на гостя</span></p>
+            <p class="set__price"><b>7 500 ₽</b> <span>на гостя</span></p>
           </header>
           <ul class="set__list">
             <li>Игристое, морсы и лимонады</li>
             <li>Том Ям с креветками</li>
+            <li>Карпаччо из говядины</li>
             <li>Салат из хрустящих баклажанов с креметто</li>
             <li>Хачапури по-аджарски</li>
             <li>Шашлык из бараньей корейки</li>
@@ -275,11 +295,6 @@
 
       </div>
 
-      <div class="brand-band">
-        <img src="assets/img/logo.jpg" alt="Норманс Холл — ресторан и банкетный зал" width="900" height="900" loading="lazy">
-        <p>Мытищи · Дмитровское шоссе · 25 км от МКАД</p>
-      </div>
-
       <div class="alacarte">
         <h3 class="alacarte__title">Кухня</h3>
         <p class="alacarte__note">
@@ -287,7 +302,17 @@
           Порции указаны для одного человека.
         </p>
 
-        <div class="menu-cols">
+        <div class="menu-tools">
+        <label class="menu-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="menuSearch" type="search" placeholder="Найти блюдо: шашлык, хачапури, пицца" autocomplete="off">
+          <button class="menu-search__clear" id="menuClear" type="button" aria-label="Очистить" hidden>×</button>
+        </label>
+        <div class="chips chips--cats" id="menuChips"></div>
+      </div>
+      <p class="menu-empty" id="menuEmpty" hidden>Ничего не нашли. Попробуйте «шашлык», «пицца» или «хинкали».</p>
+
+      <div class="menu-cols">
 
           <div class="menu-col">
             <h4>Супы</h4>
@@ -637,7 +662,7 @@
           <div class="req__total">
             <div>
               <span class="req__total-label">Ориентир по банкету</span>
-              <strong id="estimate">от 156 000 ₽</strong>
+              <strong id="estimate">от 220 000 ₽</strong>
             </div>
             <button class="btn btn--solid btn--wide" type="submit">Отправить заявку <span class="arr">→</span></button>
           </div>
@@ -837,6 +862,82 @@
 
 </main>
 
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина">
+  <header class="drawer__head">
+    <p class="drawer__title">Корзина</p>
+    <button class="drawer__close" id="cartClose" type="button" aria-label="Закрыть">×</button>
+  </header>
+
+  <div class="drawer__body" id="cartBody"></div>
+
+  <footer class="drawer__foot">
+    <form class="cart-form" id="cartForm" novalidate>
+      <input id="cName" placeholder="Имя" autocomplete="name">
+      <input id="cPhone" placeholder="Телефон" inputmode="tel" autocomplete="tel">
+      <input id="cAddr" placeholder="Адрес доставки" autocomplete="street-address">
+    </form>
+
+    <div class="promo">
+      <input id="promoInput" placeholder="Промокод" autocomplete="off">
+      <button class="btn btn--line btn--sm" id="promoBtn" type="button">Применить</button>
+    </div>
+
+    <dl class="totals">
+      <div><dt>Блюда</dt><dd id="sumItems">0 ₽</dd></div>
+      <div id="discRow" hidden><dt>Скидка</dt><dd id="sumDiscount">0 ₽</dd></div>
+      <div><dt>Доставка</dt><dd id="sumDelivery">—</dd></div>
+      <div class="totals__total"><dt>Итого</dt><dd id="sumTotal">0 ₽</dd></div>
+    </dl>
+
+    <button class="btn btn--ink btn--wide" id="checkoutBtn" type="button">Оформить заказ</button>
+    <p class="drawer__hint" id="cartHint"></p>
+  </footer>
+</aside>
+
+<div class="modal" id="accModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__card">
+    <button class="modal__close" id="accClose" type="button" aria-label="Закрыть">×</button>
+
+    <div id="accGuest">
+      <p class="modal__kicker">Личный кабинет</p>
+      <h2 class="modal__title">Вход по телефону</h2>
+      <p class="modal__note">Демо-режим: код не приходит, вход сохраняется в этом браузере.</p>
+      <form id="loginForm" novalidate>
+        <input id="loginName" placeholder="Как вас зовут" autocomplete="name">
+        <input id="loginPhone" placeholder="Телефон" inputmode="tel" autocomplete="tel">
+        <button class="btn btn--ink btn--wide" type="submit">Войти</button>
+      </form>
+    </div>
+
+    <div id="accUser" hidden>
+      <p class="modal__kicker">Личный кабинет</p>
+      <h2 class="modal__title" id="accName">Гость</h2>
+      <p class="modal__phone" id="accPhone"></p>
+
+      <div class="acc-grid">
+        <div><span>Бонусы</span><b id="accBonus">0 ₽</b></div>
+        <div><span>Заказов</span><b id="accOrders">0</b></div>
+        <div><span>В избранном</span><b id="accFavs">0</b></div>
+      </div>
+
+      <div class="acc-list" id="accHistory"></div>
+
+      <div class="acc-actions">
+        <button class="btn btn--line btn--sm" id="favOpenBtn" type="button">Избранное</button>
+        <button class="btn btn--line btn--sm" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<a class="fab" href="https://wa.me/79055846910" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.7c.2 0 .5 0 .7.5l.9 2c.1.3.2.5 0 .8l-.5.7c-.2.2-.2.4 0 .7.4.6 1.6 1.9 3 2.4.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .5-.2 1.6-1 2.1-.7.5-1.6.6-2.7.2-1.1-.4-2.6-1.2-4-2.6-1.2-1.2-2-2.6-2.3-3.5-.3-1 .1-1.9.4-2.4z"/></svg>
+</a>
+
 
 <!-- ─────────────────────────  ПОДВАЛ  ───────────────────────── -->
 <footer class="foot">
@@ -870,5 +971,6 @@
 </footer>
 
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
 </body>
 </html>

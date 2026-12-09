@@ -11,7 +11,7 @@
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  var BASE_PRICE = 3900;          // минимальный банкетный стол, ₽ на гостя
+  var BASE_PRICE = 5500;          // минимальный банкетный стол, ₽ на гостя
   var MONTHS_AHEAD = 4;           // сколько месяцев вперёд открыто бронирование
   var MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь",
                 "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
@@ -394,6 +394,10 @@
     $("#doneGuests").textContent = guestsValue() + " чел.";
     $("#doneNum").textContent = num;
     $("#doneSum").textContent = "от " + money(guestsValue() * BASE_PRICE);
+
+    if (window.NH && typeof NH.addBooking === "function") {
+      NH.addBooking({ event: eventType, guests: guestsValue(), sum: guestsValue() * BASE_PRICE, date: label });
+    }
 
     /* Заявка уходит в WhatsApp: бэкенд не нужен, сообщение собирается на клиенте */
     var waText =

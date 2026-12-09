@@ -1823,3 +1823,469 @@ ul{ list-style:none; padding:0; }
   .zone__form .btn{ width:100%; }
   .rate{ gap:12px; }
 }
+
+/* ============================================================
+   18. Прелоадер
+   ============================================================ */
+.preloader{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  background:var(--ink);
+  transition:opacity .6s var(--ease), visibility 0s .6s;
+}
+.preloader.is-done{ opacity:0; visibility:hidden; }
+.preloader__mark{
+  width:96px;
+  height:auto;
+  animation:preload 1.6s var(--ease) infinite;
+}
+.preloader__name{
+  font-family:var(--serif);
+  font-size:20px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--bone);
+  opacity:.85;
+}
+.preloader__bar{
+  width:150px;
+  height:2px;
+  background:rgba(243,237,226,.16);
+  overflow:hidden;
+}
+.preloader__bar i{
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--brass);
+  animation:load 1.2s var(--ease) infinite;
+}
+@keyframes preload{
+  0%,100%{ transform:translateY(0) scale(1); opacity:.9; }
+  50%{ transform:translateY(-6px) scale(1.03); opacity:1; }
+}
+@keyframes load{
+  0%{ transform:translateX(-100%); }
+  100%{ transform:translateX(350%); }
+}
+
+/* ============================================================
+   19. Иконки в шапке
+   ============================================================ */
+.hdr__acts{ display:flex; align-items:center; gap:4px; }
+
+.iconbtn{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid transparent;
+  border-radius:50%;
+  color:inherit;
+  transition:border-color .3s var(--ease), opacity .3s var(--ease);
+}
+.iconbtn svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.iconbtn:hover{ border-color:currentColor; }
+.iconbtn__badge{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:9px;
+  background:var(--clay);
+  color:#fff;
+  font-size:10px;
+  font-weight:600;
+  line-height:17px;
+  text-align:center;
+}
+
+/* ============================================================
+   20. Корзина
+   ============================================================ */
+.scrim{
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  background:rgba(12,10,8,.55);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  transition:opacity .35s var(--ease);
+}
+.scrim.is-on{ opacity:1; }
+
+.drawer{
+  position:fixed;
+  top:0; right:0; bottom:0;
+  z-index:9100;
+  display:flex;
+  flex-direction:column;
+  width:min(430px, 100%);
+  background:var(--bone);
+  border-left:1px solid var(--line);
+  transform:translateX(100%);
+  transition:transform .45s var(--ease);
+}
+.drawer.is-on{ transform:none; }
+
+.drawer__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 24px;
+  border-bottom:1px solid var(--line);
+}
+.drawer__title{ font-family:var(--serif); font-size:24px; }
+.drawer__close{
+  font-size:26px;
+  line-height:1;
+  color:var(--muted);
+  padding:0 4px;
+}
+.drawer__close:hover{ color:var(--ink); }
+
+.drawer__body{
+  flex:1;
+  overflow:auto;
+  padding:8px 24px;
+}
+.drawer__empty{
+  padding:40px 0;
+  font-family:var(--serif);
+  font-size:17px;
+  font-style:italic;
+  color:var(--muted);
+}
+
+.cline{
+  display:grid;
+  grid-template-columns:1fr auto auto 20px;
+  align-items:center;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.cline__main b{ display:block; font-weight:500; font-size:14px; }
+.cline__main span{ font-size:11.5px; color:var(--muted); }
+.cline__qty{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  border:1px solid var(--line);
+}
+.cline__qty button{
+  width:26px; height:28px;
+  color:var(--muted);
+  font-size:14px;
+}
+.cline__qty button:hover{ background:var(--bone-2); color:var(--ink); }
+.cline__qty span{ min-width:22px; text-align:center; font-size:13px; }
+.cline__sum{ font-size:13.5px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cline__del{ color:var(--muted); font-size:16px; }
+.cline__del:hover{ color:var(--clay); }
+
+.drawer__foot{
+  padding:18px 24px 22px;
+  border-top:1px solid var(--line);
+  background:#faf7f0;
+}
+.cart-form{ display:grid; gap:8px; margin-bottom:12px; }
+.cart-form input{
+  width:100%;
+  padding:10px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  font-family:var(--sans);
+  font-size:14px;
+  color:var(--ink);
+}
+.cart-form input:focus{ outline:0; border-color:var(--clay); }
+.cart-form input.is-error{ border-color:#a33; }
+
+.promo{ display:flex; gap:8px; margin-bottom:14px; }
+.promo input{
+  flex:1;
+  min-width:0;
+  padding:9px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  font-size:13px;
+  color:var(--ink);
+}
+.promo input:focus{ outline:0; border-color:var(--clay); }
+.promo .btn{ padding:10px 14px; font-size:10px; }
+
+.totals{ margin:0 0 14px; }
+.totals div{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:4px 0;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.totals dd{ margin:0; font-variant-numeric:tabular-nums; }
+.totals__total{
+  margin-top:6px;
+  padding-top:10px !important;
+  border-top:1px solid var(--line);
+  font-size:16px !important;
+  color:var(--ink) !important;
+}
+.totals__total dd{ font-weight:600; }
+
+.drawer__hint{
+  margin-top:10px;
+  font-size:11.5px;
+  line-height:1.4;
+  color:var(--muted);
+  min-height:16px;
+}
+
+/* ============================================================
+   21. Личный кабинет
+   ============================================================ */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:9200;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(12,10,8,.55);
+  backdrop-filter:blur(3px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s var(--ease), visibility 0s .3s;
+}
+.modal.is-on{ opacity:1; visibility:visible; transition:opacity .3s var(--ease); }
+
+.modal__card{
+  position:relative;
+  width:min(480px, 100%);
+  max-height:88vh;
+  overflow:auto;
+  padding:clamp(24px, 4vw, 38px);
+  background:var(--bone);
+  border:1px solid var(--line);
+}
+.modal__close{
+  position:absolute;
+  top:12px; right:16px;
+  font-size:24px;
+  line-height:1;
+  color:var(--muted);
+}
+.modal__kicker{
+  font-size:9.5px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--clay);
+  margin-bottom:10px;
+}
+.modal__title{ font-family:var(--serif); font-size:30px; font-weight:400; line-height:1.1; }
+.modal__note{ margin-top:10px; font-size:12px; color:var(--muted); line-height:1.45; }
+.modal__phone{ margin-top:6px; font-size:13px; color:var(--muted); }
+
+#loginForm{ display:grid; gap:14px; margin-top:22px; }
+#loginForm input{
+  padding:11px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  font-size:15px;
+  color:var(--ink);
+}
+#loginForm input:focus{ outline:0; border-color:var(--clay); }
+
+.acc-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+  margin:22px 0 6px;
+  padding:16px 0;
+  border-block:1px solid var(--line);
+}
+.acc-grid span{
+  display:block;
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.acc-grid b{ font-family:var(--serif); font-size:19px; font-weight:500; }
+
+.acc-list{ margin-top:10px; }
+.acc-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12.5px;
+}
+.acc-row span{ color:var(--muted); }
+.acc-empty{ padding:16px 0; font-size:12.5px; color:var(--muted); }
+
+.acc-actions{ display:flex; gap:8px; margin-top:20px; }
+
+/* ============================================================
+   22. Тосты и кнопка WhatsApp
+   ============================================================ */
+.toasts{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  z-index:9500;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.toast{
+  padding:11px 20px;
+  background:var(--ink);
+  color:var(--bone);
+  font-size:12.5px;
+  letter-spacing:.02em;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease);
+}
+.toast.is-on{ opacity:1; transform:none; }
+
+.fab{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:8000;
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--bone);
+  box-shadow:0 14px 30px -12px rgba(20,18,15,.6);
+  transition:transform .3s var(--ease), background .3s var(--ease);
+}
+.fab svg{ width:26px; height:26px; fill:currentColor; }
+.fab:hover{ transform:translateY(-3px); background:var(--clay); }
+
+/* ============================================================
+   23. Поиск и категории в меню
+   ============================================================ */
+.menu-tools{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin:0 0 28px;
+}
+
+.menu-search{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:min(520px, 100%);
+  border-bottom:1px solid var(--line);
+}
+.menu-search svg{
+  width:17px; height:17px;
+  fill:none;
+  stroke:var(--muted);
+  stroke-width:1.4;
+  flex:0 0 auto;
+}
+.menu-search input{
+  flex:1;
+  min-width:0;
+  padding:11px 0;
+  border:0;
+  background:transparent;
+  font-family:var(--sans);
+  font-size:15px;
+  color:var(--ink);
+}
+.menu-search input::placeholder{ color:rgba(20,18,15,.32); }
+.menu-search input:focus{ outline:0; }
+.menu-search__clear{
+  font-size:18px;
+  color:var(--muted);
+  padding:0 4px;
+}
+
+.chips--cats{ display:flex; flex-wrap:wrap; gap:6px; }
+.chips--cats .chip{ font-size:11px; padding:8px 12px; }
+
+.menu-empty{
+  padding:30px 0;
+  font-family:var(--serif);
+  font-size:18px;
+  font-style:italic;
+  color:var(--muted);
+}
+
+/* кнопки у блюда */
+.dish{ align-items:center; }
+.dish__acts{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  flex:0 0 auto;
+}
+.dish__btn{
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border:1px solid transparent;
+  border-radius:50%;
+  color:var(--muted);
+  transition:color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+.dish__btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.dish__btn:hover{ color:var(--ink); border-color:var(--line); }
+.dish__btn.is-on{ color:var(--clay); }
+.dish__btn.is-on svg{ fill:currentColor; }
+.dish.is-hidden{ display:none; }
+
+/* ============================================================
+   24. Адаптив новых блоков
+   ============================================================ */
+@media (max-width:960px){
+  .hdr__acts{ gap:0; }
+  .iconbtn{ width:34px; height:34px; }
+  .fab{ right:14px; bottom:14px; width:48px; height:48px; }
+  .drawer{ width:100%; }
+}
+
+@media (max-width:640px){
+  .hdr__tel{ display:none; }
+  .hdr__acts{ margin-right:2px; }
+  .acc-grid{ gap:8px; }
+  .acc-grid b{ font-size:17px; }
+  .toasts{ bottom:78px; }
+  .menu-search input{ font-size:14px; }
+}
