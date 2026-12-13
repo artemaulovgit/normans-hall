@@ -110,6 +110,8 @@
   var selected = null;
   var eventType = "Свадьба";
   var minGuests = 40;
+  var hallType = "Зал 1";
+  var hallMax = 40;
 
   var grid = $("#calGrid");
   var calMonth = $("#calMonth");
@@ -244,7 +246,7 @@
   renderCalendar();
 
   /* ---------- 4. Повод, гости, смета ---------- */
-  var chips = $$(".chip");
+  var chips = $$("#chips .chip");
   var guests = $("#guests");
   var guestHint = $("#guestHint");
   var estimate = $("#estimate");
@@ -258,7 +260,8 @@
   function guestsValue() {
     var v = parseInt(guests.value, 10);
     if (isNaN(v)) v = minGuests;
-    return Math.max(minGuests, Math.min(200, v));
+    var lo = Math.min(minGuests, hallMax);
+    return Math.max(lo, Math.min(hallMax, v));
   }
 
   function updateEstimate() {
@@ -267,9 +270,12 @@
   }
 
   function syncGuestsBounds() {
-    guests.min = minGuests;
-    if (guestsValue() < minGuests) guests.value = minGuests;
-    guestHint.textContent = "минимум " + minGuests + " гостей для этого повода";
+    var lo = Math.min(minGuests, hallMax);
+    guests.min = lo;
+    guests.max = hallMax;
+    if (parseInt(guests.value, 10) < lo || isNaN(parseInt(guests.value, 10))) guests.value = lo;
+    if (parseInt(guests.value, 10) > hallMax) guests.value = hallMax;
+    guestHint.textContent = hallType + " — до " + hallMax + " гостей · минимум " + lo;
     updateEstimate();
   }
 
@@ -287,18 +293,33 @@
     });
   });
 
+  var hallChips = $$("#halls .chip");
+  hallChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      hallChips.forEach(function (c) {
+        c.classList.remove("is-on");
+        c.setAttribute("aria-checked", "false");
+      });
+      chip.classList.add("is-on");
+      chip.setAttribute("aria-checked", "true");
+      hallType = chip.dataset.hall;
+      hallMax = parseInt(chip.dataset.max, 10) || 40;
+      syncGuestsBounds();
+    });
+  });
+
   gMinus.addEventListener("click", function () {
-    guests.value = Math.max(minGuests, guestsValue() - 5);
+    guests.value = Math.max(Math.min(minGuests, hallMax), guestsValue() - 5);
     updateEstimate();
   });
   gPlus.addEventListener("click", function () {
-    guests.value = Math.min(200, guestsValue() + 5);
+    guests.value = Math.min(hallMax, guestsValue() + 5);
     updateEstimate();
   });
   guests.addEventListener("input", updateEstimate);
   guests.addEventListener("blur", function () {
-    if (guestsValue() < minGuests) guests.value = minGuests;
-    if (guestsValue() > 200) guests.value = 200;
+    if (guestsValue() < Math.min(minGuests, hallMax)) guests.value = Math.min(minGuests, hallMax);
+    if (guestsValue() > hallMax) guests.value = hallMax;
     updateEstimate();
   });
 
@@ -391,12 +412,13 @@
 
     $("#doneDate").textContent = label;
     $("#doneEvent").textContent = eventType;
+    $("#doneHall").textContent = hallType + " · до " + hallMax + " гостей";
     $("#doneGuests").textContent = guestsValue() + " чел.";
     $("#doneNum").textContent = num;
     $("#doneSum").textContent = "от " + money(guestsValue() * BASE_PRICE);
 
     if (window.NH && typeof NH.addBooking === "function") {
-      NH.addBooking({ event: eventType, guests: guestsValue(), sum: guestsValue() * BASE_PRICE, date: label });
+      NH.addBooking({ event: eventType + " · " + hallType, guests: guestsValue(), sum: guestsValue() * BASE_PRICE, date: label });
     }
 
     /* Заявка уходит в WhatsApp: бэкенд не нужен, сообщение собирается на клиенте */
@@ -404,6 +426,7 @@
       "Заявка с сайта «Норманс Холл»\n" +
       "Дата: " + label + "\n" +
       "Повод: " + eventType + "\n" +
+      "Зал: " + hallType + " (до " + hallMax + " гостей)\n" +
       "Гостей: " + guestsValue() + "\n" +
       "Ориентир: от " + money(guestsValue() * BASE_PRICE) + "\n" +
       "Имя: " + name.value.trim() + "\n" +
