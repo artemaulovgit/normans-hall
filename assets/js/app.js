@@ -275,7 +275,8 @@
     guests.max = hallMax;
     if (parseInt(guests.value, 10) < lo || isNaN(parseInt(guests.value, 10))) guests.value = lo;
     if (parseInt(guests.value, 10) > hallMax) guests.value = hallMax;
-    guestHint.textContent = hallType + " — до " + hallMax + " гостей · минимум " + lo;
+    var extra = lo < hallMax ? " · минимум " + lo : "";
+    guestHint.textContent = hallType + " — до " + hallMax + " гостей" + extra;
     updateEstimate();
   }
 

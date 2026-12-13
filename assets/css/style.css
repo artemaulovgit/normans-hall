@@ -464,11 +464,12 @@ ul{ list-style:none; padding:0; }
 .dropcap{
   float:left;
   font-family:var(--serif);
-  font-size:4.05em;
-  line-height:.78;
+  font-style:italic;
+  font-size:3.35em;
+  line-height:.86;
   font-weight:400;
   color:var(--clay);
-  margin:.04em .1em 0 0;
+  margin:.1em .16em 0 0;
 }
 
 .pullquote{
@@ -536,9 +537,10 @@ ul{ list-style:none; padding:0; }
 .set__name{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(28px, 2.6vw, 36px);
-  line-height:1;
+  font-size:clamp(21px, 1.9vw, 25px);
+  line-height:1.14;
   letter-spacing:-.01em;
+  max-width:15ch;
 }
 
 .set__note{

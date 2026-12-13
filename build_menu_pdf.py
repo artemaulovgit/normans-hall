@@ -110,7 +110,7 @@ def cover():
 
 # ───────────── столы ─────────────
 SETS = [
-    ("01", "Полдень", "дневной стол", "5 500", [
+    ("01", "Банкетное предложение №1", "дневной стол", "5 500", [
         ("Холодные закуски", "без ограничений"),
         ("Салаты", "3 на выбор"),
         ("Горячие закуски", "1 на выбор"),
@@ -118,7 +118,7 @@ SETS = [
         ("Гарниры", "2 на выбор"),
         ("Напитки", "без ограничений"),
     ]),
-    ("02", "Закат", "вечерний стол", "6 500", [
+    ("02", "Банкетное предложение №2", "вечерний стол", "6 500", [
         ("Холодные закуски", "без ограничений"),
         ("Салаты", "3 на выбор"),
         ("Горячие закуски", "2 на выбор"),
@@ -126,7 +126,7 @@ SETS = [
         ("Гарниры", "3 на выбор"),
         ("Напитки", "без ограничений"),
     ]),
-    ("03", "Полночь", "долгий вечер", "7 500", [
+    ("03", "Банкетное предложение №3", "долгий вечер", "7 500", [
         ("Холодные закуски", "без ограничений"),
         ("Салаты", "3 на выбор"),
         ("Горячие закуски", "2 на выбор"),
@@ -145,22 +145,22 @@ def sets_page():
     right = W - m
 
     label(d, (m, m), "02 · Банкеты", CLAY, 7.5)
-    text(d, (m, m + 8 * MM), "Три стола", font(SERIF, 38), fill=INK)
+    text(d, (m, m + 8 * MM), "Три предложения", font(SERIF, 38), fill=INK)
     d.text((m, m + 22 * MM), "Состав собираете сами: холодное и напитки без ограничений, горячее — по выбору.",
            font=font(SERIF_I, 12), fill=MUTED)
 
-    y = m + 31 * MM
+    y = m + 28 * MM
     for num, name, sub, price, rules in SETS:
         rule(d, m, y, right, LINE, 3)
         y += 8 * MM
 
-        label(d, (m, y + 2 * MM), num, BRASS, 7.5)
-        d.text((m + 12 * MM, y - 3 * MM), name, font=font(SERIF, 27), fill=INK)
-        d.text((m + 62 * MM, y + 3 * MM), sub, font=font(SERIF_I, 11), fill=MUTED)
-        d.text((right, y - 4 * MM), price, font=font(SERIF, 26), fill=CLAY, anchor="ra")
-        d.text((right, y + 8 * MM), "₽ на гостя", font=font(SANS, 8), fill=MUTED, anchor="ra")
+        label(d, (m, y + 1 * MM), num, BRASS, 7.5)
+        d.text((m + 12 * MM, y - 4 * MM), name, font=font(SERIF, 19), fill=INK)
+        d.text((m + 12 * MM, y + 6 * MM), sub, font=font(SERIF_I, 10), fill=MUTED)
+        d.text((right, y - 5 * MM), price, font=font(SERIF, 24), fill=CLAY, anchor="ra")
+        d.text((right, y + 6 * MM), "₽ на гостя", font=font(SANS, 8), fill=MUTED, anchor="ra")
 
-        ry = y + 18 * MM
+        ry = y + 20 * MM
         for k, v in rules:
             d.text((m, ry), k, font=font(SANS, 9.5), fill=INK)
             d.text((right, ry), v, font=font(SANS, 9.5), fill=INK, anchor="ra")
@@ -171,7 +171,7 @@ def sets_page():
                 while x < right - vw - 6 * MM:
                     d.ellipse([x, ry + 10, x + 3, ry + 13], fill=(198, 188, 170))
                     x += 5 * MM
-            ry += 7.1 * MM
+            ry += 6.9 * MM
 
         y = ry + 5 * MM
 
